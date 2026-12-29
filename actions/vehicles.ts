@@ -10,6 +10,7 @@ export type Vehicle = {
   year: number | null
   make: string | null
   model: string | null
+  color: string | null
   created_at: string
 }
 

@@ -1,13 +1,8 @@
 import { VehicleCard } from './vehicle-card'
 import { AddVehicleForm } from './add-vehicle-form'
+import type { Vehicle }from '@/actions/vehicles'
 
-type Vehicle = {
-  id: string
-  nickname: string
-  year: number | null
-  make: string | null
-  model: string | null
-}
+
 
 export function GarageDashboard({ vehicles }: { vehicles: Vehicle[] }) {
   return (

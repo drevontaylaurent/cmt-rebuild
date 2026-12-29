@@ -49,6 +49,10 @@ export function AddVehicleForm() {
           <Label htmlFor="model">Model</Label>
           <Input id="model" name="model" placeholder="WRX" />
         </div>
+        <div>
+          <Label htmlFor="color">color</Label>
+          <Input id="color" name="color" placeholder="Black" />
+        </div>
       </div>
 
       {error && <p className="text-sm text-red-500">{error}</p>}

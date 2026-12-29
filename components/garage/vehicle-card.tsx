@@ -1,15 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import type { Vehicle }from '@/actions/vehicles'
 
-type Vehicle = {
-  id: string
-  nickname: string
-  year: number | null
-  make: string | null
-  model: string | null
-}
+
 
 export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
-  const subtitle = [vehicle.year, vehicle.make, vehicle.model]
+  const subtitle = [vehicle.year, vehicle.make, vehicle.model, vehicle.color]
     .filter(Boolean)
     .join(' ')
 
