@@ -49,6 +49,7 @@ export async function addVehicle(formData: FormData): Promise<
 
   const make = String(formData.get('make') || '').trim()
   const model = String(formData.get('model') || '').trim()
+  const color = String(formData.get('color') || '').trim()
 
   const { error } = await supabase.from('vehicles').insert({
     user_id: user.id,
@@ -56,6 +57,7 @@ export async function addVehicle(formData: FormData): Promise<
     year,
     make,
     model,
+    color,
   })
 
   if (error) return { success: false, error: error.message }
