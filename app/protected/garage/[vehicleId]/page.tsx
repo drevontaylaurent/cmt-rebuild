@@ -6,6 +6,9 @@ import { getDiagnosticsForVehicle } from '@/actions/diagnostics'
 import { DiagnosticList } from '@/components/diagnostics/diagnostic-list'
 import { getPhasesForVehicle } from '@/actions/phases'
 import { PhaseList } from '@/components/phases/phase-list'
+import { getVehicle } from '@/actions/vehicles'
+import { getSignedPhotoUrl } from '@/lib/signed-url'
+import { VehiclePhotoForm } from '@/components/garage/vehicle-photo-form'
 
 export default function VehicleModsPage(props: {
   params: Promise<{ vehicleId: string }>
@@ -21,10 +24,12 @@ async function ModsContent(props: {
   params: Promise<{ vehicleId: string }>
 }) {
   const { vehicleId } = await props.params
-  const [modsResult, diagResult, phaseResult] = await Promise.all([
+
+  const [modsResult, diagResult, phaseResult, vehicleResult] = await Promise.all([
     getModsForVehicle(vehicleId),
     getDiagnosticsForVehicle(vehicleId),
     getPhasesForVehicle(vehicleId),
+    getVehicle(vehicleId),
   ])
 
   if (!modsResult.success) {
@@ -41,16 +46,38 @@ async function ModsContent(props: {
     )
   }
 
+  const signedUrl = vehicleResult.success
+    ? await getSignedPhotoUrl(vehicleResult.data.photo_path)
+    : null
+
   return (
     <>
+      {vehicleResult.success && (
+        <section className="mx-auto max-w-4xl px-6 pt-6">
+          <h2 className="mb-3 text-lg font-medium">Vehicle Photo</h2>
+          {signedUrl ? (
+            <img
+              src={signedUrl}
+              alt={vehicleResult.data.nickname}
+              className="w-full max-w-sm rounded border"
+            />
+          ) : (
+            <p className="text-sm text-muted-foreground">No photo yet.</p>
+          )}
+          <div className="mt-3 max-w-sm">
+            <VehiclePhotoForm vehicleId={vehicleId} />
+          </div>
+        </section>
+      )}
+
       <ModList vehicleId={vehicleId} mods={modsResult.data} />
       <DiagnosticList
         vehicleId={vehicleId}
         diagnostics={diagResult.success ? diagResult.data : []}
-        />
-        <PhaseList
-          vehicleId={vehicleId}
-          phases={phaseResult.success ? phaseResult.data : []}
+      />
+      <PhaseList
+        vehicleId={vehicleId}
+        phases={phaseResult.success ? phaseResult.data : []}
       />
     </>
   )

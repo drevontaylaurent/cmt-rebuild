@@ -11,6 +11,7 @@ export type Vehicle = {
   make: string | null
   model: string | null
   color: string | null
+  photo_path: string | null
   created_at: string
 }
 
@@ -64,4 +65,20 @@ export async function addVehicle(formData: FormData): Promise<
 
   revalidatePath('/protected/garage')
   return { success: true }
+}
+
+export async function getVehicle(vehicleId: string) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { success: false as const, error: 'Not authenticated' }
+
+  const { data, error } = await supabase
+    .from('vehicles')
+    .select('*')
+    .eq('id', vehicleId)
+    .eq('user_id', user.id)
+    .single()
+
+  if (error) return { success: false as const, error: error.message }
+  return { success: true as const, data }
 }
