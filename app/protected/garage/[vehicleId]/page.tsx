@@ -4,6 +4,8 @@ import { getModsForVehicle } from '@/actions/mods'
 import { ModList } from '@/components/mods/mod-list'
 import { getDiagnosticsForVehicle } from '@/actions/diagnostics'
 import { DiagnosticList } from '@/components/diagnostics/diagnostic-list'
+import { getPhasesForVehicle } from '@/actions/phases'
+import { PhaseList } from '@/components/phases/phase-list'
 
 export default function VehicleModsPage(props: {
   params: Promise<{ vehicleId: string }>
@@ -19,9 +21,10 @@ async function ModsContent(props: {
   params: Promise<{ vehicleId: string }>
 }) {
   const { vehicleId } = await props.params
-  const [modsResult, diagResult] = await Promise.all([
+  const [modsResult, diagResult, phaseResult] = await Promise.all([
     getModsForVehicle(vehicleId),
     getDiagnosticsForVehicle(vehicleId),
+    getPhasesForVehicle(vehicleId),
   ])
 
   if (!modsResult.success) {
@@ -44,6 +47,10 @@ async function ModsContent(props: {
       <DiagnosticList
         vehicleId={vehicleId}
         diagnostics={diagResult.success ? diagResult.data : []}
+        />
+        <PhaseList
+          vehicleId={vehicleId}
+          phases={phaseResult.success ? phaseResult.data : []}
       />
     </>
   )
